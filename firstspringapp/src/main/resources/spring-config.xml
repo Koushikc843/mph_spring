@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+		https://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context
+		http://www.springframework.org/schema/context/spring-context.xsd">
+		
+		<context:component-scan base-package="com.mphasis.firstspringapp.service"></context:component-scan>
+		
+
+	<bean id="greetService" class="com.mphasis.firstspringapp.service.GreetService" scope="singleton" init-method="init" destroy-method="destroy" lazy-init="true">
+		<constructor-arg value="welcome to spring!!"/>
+	</bean>
+	<bean id="mailServerConfig" class="com.mphasis.firstspringapp.MailServerConfig">
+		<constructor-arg value="192.168.2.10"/>
+		<constructor-arg value="tom"/>
+		<constructor-arg value="X12RRE$%%"/>
+	</bean>
+	<bean id="emailService" class="com.mphasis.firstspringapp.service.EmailService">
+	<constructor-arg ref="mailServerConfig"/>
+	</bean>
+	<bean id="orderService" class="com.mphasis.firstspringapp.service.OrderService" autowire="byType">
+	<!--  <property name="emailService" ref="emailService"></property>-->
+	</bean>
+	
+	<bean id="studentService" class="com.mphasis.firstspringapp.service.StudentService">
+		
+		<property name="studentid" value="S001"></property>
+		<property name="name" value="Alice Johnson"></property>
+		<property name="grade" value="A"></property>
+	</bean>
+	
+	
+	<bean id="engineService" class="com.mphasis.firstspringapp.service.EngineService" autowire="byType">
+	<constructor-arg value="v6"/>
+	<constructor-arg value="300"/>
+	</bean>
+	
+	<bean id="carService" class="com.mphasis.firstspringapp.service.CarService">
+		<constructor-arg value="Sedan"/>
+		<constructor-arg ref="engineService"/>
+		<constructor-arg value="2023"/>
+	</bean>
+	
+</beans>
